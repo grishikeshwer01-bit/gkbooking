@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="GKBOOKING Function Hall Management Portal">
+
+    <title>GKBOOKING | Function Hall Portal</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Our CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         LOGIN PAGE
+    ====================================================== -->
+
+    <section id="loginPage" class="login-page">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+
+                <h1>GK<span>BOOKING</span></h1>
+                <p>Function Hall Management Portal</p>
+            </div>
+
+            <div class="login-title">
+                <h2>Welcome Back</h2>
+                <p>Login using your admin-issued credentials</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+
+                    <label for="loginId">
+                        Login ID
+                    </label>
+
+                    <div class="input-box">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="loginId"
+                            placeholder="Enter your Login ID"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-btn">
+
+                    <span>Login</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+                <p id="loginMessage" class="login-message"></p>
+
+            </form>
+
+
+            <div class="login-info">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>
+                    Login ID and password will be issued by GKBOOKING Admin.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         DASHBOARD
+    ====================================================== -->
+
+    <section id="dashboardPage" class="dashboard-page hidden">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+
+                <div class="sidebar-logo-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+
+                <div>
+                    <h2>GK<span>BOOKING</span></h2>
+                    <small>Management Portal</small>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-menu">
+
+                <button
+                    class="menu-item active"
+                    data-section="homeSection"
+                >
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </button>
+
+
+                <button
+                    class="menu-item"
+                    data-section="bookingSection"
+                >
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Bookings</span>
+                </button>
+
+
+                <button
+                    class="menu-item"
+                    data-section="helpSection"
+                >
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Help</span>
+                </button>
+
+
+                <button
+                    class="menu-item"
+                    data-section="contactSection"
+                >
+                    <i class="fa-solid fa-headset"></i>
+                    <span>Contact</span>
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <button id="logoutBtn" class="logout-btn">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Logout</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+
+            <!-- TOP HEADER -->
+
+            <header class="top-header">
+
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="header-title">
+
+                    <h1>GKBOOKING</h1>
+
+                    <p>Function Hall Owner Dashboard</p>
+
+                </div>
+
+
+                <div class="header-right">
+
+                    <div class="notification">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span id="notificationCount">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="profile-info">
+
+                            <strong id="headerHallName">
+                                Function Hall
+                            </strong>
+
+                            <small id="headerLoginId">
+                                LOGIN-ID
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================================
+                 HOME SECTION
+            ================================================== -->
+
+            <section
+                id="homeSection"
+                class="dashboard-section active-section"
+            >
+
+                <!-- WELCOME BANNER -->
+
+                <div class="welcome-banner">
+
+                    <div class="welcome-content">
+
+                        <span class="welcome-label">
+                            GKBOOKING PARTNER
+                        </span>
+
+                        <h2>
+                            Welcome,
+                            <span id="welcomeHallName">
+                                Function Hall
+                            </span>
+                        </h2>
+
+                        <p>
+                            Manage your function hall bookings,
+                            check upcoming events and track booking
+                            status from one place.
+                        </p>
+
+                    </div>
+
+
+                    <div class="welcome-icon">
+
+                        <i class="fa-solid fa-building-columns"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INFORMATION CARDS -->
+
+                <div class="info-cards">
+
+
+                    <div class="info-card">
+
+                        <div class="info-card-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <div>
+
+                            <span>Function Hall ID</span>
+
+                            <strong id="hallIdDisplay">
+                                FH-0001
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="info-card">
+
+                        <div class="info-card-icon">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+
+                        <div>
+
+                            <span>Referral Code</span>
+
+                            <strong id="referralCodeDisplay">
+                                GKREF001
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="info-card">
+
+                        <div class="info-card-icon">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+
+                        <div>
+
+                            <span>Total Bookings</span>
+
+                            <strong id="totalBookingsDisplay">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="info-card">
+
+                        <div class="info-card-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+
+                        <div>
+
+                            <span>Pending Bookings</span>
+
+                            <strong id="pendingBookingsDisplay">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CALENDAR -->
+
+                <div class="dashboard-card calendar-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Booking Calendar
+                            </h3>
+
+                            <p>
+                                Booked dates are highlighted automatically.
+                            </p>
+
+                        </div>
+
+
+                        <div class="calendar-legend">
+
+                            <span>
+                                <i class="legend booked"></i>
+                                Booked
+                            </span>
+
+                            <span>
+                                <i class="legend completed"></i>
+                                Completed
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="calendar-controls">
+
+                        <button id="previousMonth">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <h3 id="calendarMonth">
+                            August 2026
+                        </h3>
+
+                        <button id="nextMonth">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div id="calendar" class="calendar">
+
+                        <!-- JavaScript will generate calendar -->
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- UPCOMING BOOKINGS -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Upcoming Bookings
+                            </h3>
+
+                            <p>
+                                Your latest upcoming events
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            class="view-all-btn"
+                            data-section="bookingSection"
+                        >
+                            View All
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="upcomingBookings"
+                        class="upcoming-bookings"
+                    >
+
+                        <!-- JavaScript content -->
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 BOOKING SECTION
+            ================================================== -->
+
+            <section
+                id="bookingSection"
+                class="dashboard-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Booking Management</h2>
+
+                        <p>
+                            View and monitor all function hall bookings.
+                        </p>
+
+                    </div>
+
+
+                    <div class="booking-filter">
+
+                        <select id="statusFilter">
+
+                            <option value="all">
+                                All Status
+                            </option>
+
+                            <option value="pending">
+                                Pending
+                            </option>
+
+                            <option value="completed">
+                                Completed
+                            </option>
+
+                            <option value="cancelled">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BOOKING SUMMARY -->
+
+                <div class="booking-summary">
+
+                    <div class="summary-card">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <div>
+
+                            <span>Total</span>
+
+                            <strong id="bookingTotal">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <i class="fa-solid fa-hourglass-half"></i>
+
+                        <div>
+
+                            <span>Pending</span>
+
+                            <strong id="bookingPending">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <div>
+
+                            <span>Completed</span>
+
+                            <strong id="bookingCompleted">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <i class="fa-solid fa-circle-xmark"></i>
+
+                        <div>
+
+                            <span>Cancelled</span>
+
+                            <strong id="bookingCancelled">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BOOKING TABLE -->
+
+                <div class="dashboard-card booking-table-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                All Bookings
+                            </h3>
+
+                            <p>
+                                Customer and event information
+                            </p>
+
+                        </div>
+
+
+                        <div class="search-box">
+
+                            <i class="fa-solid fa-search"></i>
+
+                            <input
+                                type="text"
+                                id="bookingSearch"
+                                placeholder="Search booking..."
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Booking ID</th>
+
+                                    <th>Customer</th>
+
+                                    <th>Mobile</th>
+
+                                    <th>Event</th>
+
+                                    <th>Booking Date</th>
+
+                                    <th>Amount</th>
+
+                                    <th>Status</th>
+
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="bookingTableBody">
+
+                                <!-- JavaScript -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 HELP SECTION
+            ================================================== -->
+
+            <section
+                id="helpSection"
+                class="dashboard-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Help Center</h2>
+
+                        <p>
+                            Get assistance with your GKBOOKING account.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="help-grid">
+
+                    <div class="help-card">
+
+                        <i class="fa-solid fa-calendar-plus"></i>
+
+                        <h3>Booking Management</h3>
+
+                        <p>
+                            View your bookings, booking dates,
+                            customer information and booking status.
+                        </p>
+
+                    </div>
+
+
+                    <div class="help-card">
+
+                        <i class="fa-solid fa-key"></i>
+
+                        <h3>Login Problems</h3>
+
+                        <p>
+                            Contact the GKBOOKING administrator if
+                            you have forgotten your Login ID or password.
+                        </p>
+
+                    </div>
+
+
+                    <div class="help-card">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <h3>Function Hall Details</h3>
+
+                        <p>
+                            Your function hall ID and referral code
+                            are provided by the GKBOOKING administrator.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 CONTACT SECTION
+            ================================================== -->
+
+            <section
+                id="contactSection"
+                class="dashboard-section"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Contact GKBOOKING</h2>
+
+                        <p>
+                            Contact our support team for assistance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-grid">
+
+                    <div class="contact-card">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <h3>Customer Support</h3>
+
+                        <p>
+                            Contact our support team for booking
+                            and account assistance.
+                        </p>
+
+                        <a href="tel:18001110001">
+                            1800-111-0001
+                        </a>
+
+                    </div>
+
+
+                    <div class="contact-card">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        <h3>WhatsApp</h3>
+
+                        <p>
+                            Send us a message through WhatsApp.
+                        </p>
+
+                        <a
+                            href="https://wa.me/918001110001"
+                            target="_blank"
+                        >
+                            Chat on WhatsApp
+                        </a>
+
+                    </div>
+
+
+                    <div class="contact-card">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <h3>Email</h3>
+
+                        <p>
+                            Send your questions to our support team.
+                        </p>
+
+                        <a href="mailto:gkbooking26@gmail.com">
+                            gkbooking26@gmail.com
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         BOOKING DETAILS MODAL
+    ====================================================== -->
+
+    <div id="bookingModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button
+                class="modal-close"
+                id="modalClose"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+
+            <div class="modal-header">
+
+                <div class="modal-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div>
+
+                    <h2>Booking Details</h2>
+
+                    <p>
+                        Complete booking information
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="bookingDetails" class="booking-details">
+
+                <!-- JavaScript -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
